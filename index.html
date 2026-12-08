@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise! 🎂 Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Seedha surprise par jaayein</a>
+
+  <!-- Decorative Balloons & Twinkling Stars (aria-hidden) -->
+  <div class="decor-layer" aria-hidden="true">
+    <svg class="balloon balloon--1" viewBox="0 0 80 120" fill="none">
+      <path d="M40 78 C40 94, 34 102, 42 118" stroke="#c78ca8" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="40" cy="42" rx="30" ry="36" fill="#ffb8d6"/>
+      <ellipse cx="30" cy="28" rx="7" ry="12" transform="rotate(-18 30 28)" fill="#ffe7f2" opacity="0.75"/>
+      <polygon points="36,77 44,77 40,83" fill="#ff9cc7"/>
+    </svg>
+
+    <svg class="balloon balloon--2" viewBox="0 0 80 120" fill="none">
+      <path d="M40 78 C44 92, 35 104, 40 118" stroke="#9e87cc" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="40" cy="42" rx="30" ry="36" fill="#d7c2ff"/>
+      <ellipse cx="30" cy="28" rx="7" ry="12" transform="rotate(-18 30 28)" fill="#f3ecff" opacity="0.78"/>
+      <polygon points="36,77 44,77 40,83" fill="#bfa2ff"/>
+    </svg>
+
+    <svg class="balloon balloon--3" viewBox="0 0 80 120" fill="none">
+      <path d="M40 78 C37 94, 44 104, 39 118" stroke="#d19a7e" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="40" cy="42" rx="28" ry="34" fill="#ffe1bf"/>
+      <ellipse cx="31" cy="28" rx="6" ry="11" transform="rotate(-18 31 28)" fill="#fff6eb" opacity="0.8"/>
+      <polygon points="36,75 44,75 40,81" fill="#ffd09b"/>
+    </svg>
+
+    <svg class="balloon balloon--4" viewBox="0 0 80 120" fill="none">
+      <path d="M40 78 C43 92, 36 105, 41 118" stroke="#c78ca8" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="40" cy="42" rx="28" ry="34" fill="#ffc6df"/>
+      <ellipse cx="30" cy="28" rx="6" ry="11" transform="rotate(-18 30 28)" fill="#fff0f7" opacity="0.8"/>
+      <polygon points="36,75 44,75 40,81" fill="#ffa8ce"/>
+    </svg>
+
+    <svg class="star-decor star-decor--1" viewBox="0 0 32 32" fill="#f5b73b"><path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/></svg>
+    <svg class="star-decor star-decor--2" viewBox="0 0 32 32" fill="#c79cf4"><path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/></svg>
+    <svg class="star-decor star-decor--3" viewBox="0 0 32 32" fill="#f98fb9"><path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/></svg>
+    <svg class="star-decor star-decor--4" viewBox="0 0 32 32" fill="#f5b73b"><path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/></svg>
+    <svg class="star-decor star-decor--5" viewBox="0 0 32 32" fill="#c79cf4"><path d="M16 2 L19.5 12.5 L30 16 L19.5 19.5 L16 30 L12.5 19.5 L2 16 L12.5 12.5 Z"/></svg>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Bar: Customize, Optional Music (No Autoplay!) & Animation Pause -->
+  <header class="top-bar">
+    <span class="brand-pill">✨ Birthday Special</span>
+    <div class="controls-group">
+      <button type="button" id="customize-toggle" class="pill-btn pill-btn--primary" aria-expanded="false" aria-controls="customizer-panel">
+        ✨ Apna surprise customize karein
+      </button>
+      <button type="button" id="music-toggle" class="pill-btn pill-btn--music">
+        🎵 Music Chalao
+      </button>
+      <button type="button" id="motion-toggle" class="pill-btn">
+        ⏸️ Animations Roko
+      </button>
+    </div>
+  </header>
+
+  <!-- Preview Mode Banner -->
+  <div id="preview-banner" class="preview-banner" hidden>
+    <span>👀 Preview Mode: Aapka dost bilkul aisa hi surprise dekhega!</span>
+    <div class="controls-group">
+      <button type="button" id="exit-preview-btn" class="pill-btn">✏️ Edit par wapas jaayein</button>
+      <button type="button" id="preview-download-btn" class="pill-btn pill-btn--primary">⬇️ Apni website download karein</button>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- CUSTOMIZER PANEL (Hidden in Preview Mode & Downloaded Friend File) -->
+    <section id="customizer-panel" class="customizer-panel" tabindex="-1" aria-labelledby="customizer-heading" hidden>
+      <div class="section-heading">
+        <h2 id="customizer-heading">Apna Surprise Customize Karein 🎨</h2>
+        <span class="section-tag">Easy Editor</span>
+      </div>
+
+      <div class="customizer-steps">
+        <strong>Kaise edit karein (3 aasaan steps):</strong>
+        <ol>
+          <li>Neeche apne best friend ka naam likhein — greeting aur birthday message mein naam turant badal jayega.</li>
+          <li>Apni pasandida photos upload karein aur chahein toh caption bhi badlein — gallery mein live preview dikhega.</li>
+          <li><strong>Preview Dekhein</strong> se check karein, phir <strong>Apni website download karein</strong> par click karke file apne dost ko bhej dein!</li>
+        </ol>
+      </div>
+
+      <form id="customizer-form" class="customizer-form" aria-labelledby="customizer-heading">
+        <div class="field-group">
+          <label for="custom-name-input" class="field-label">Best friend ka naam</label>
+          <input
+            type="text"
+            id="custom-name-input"
+            name="friendName"
+            class="text-input"
+            maxlength="40"
+            enterkeyhint="done"
+            aria-describedby="name-help"
+          >
+          <p id="name-help" class="field-hint">
+            Jaise hi aap naam type karenge, opening screen, birthday wish aur ending line apne aap update ho jayegi.
+          </p>
+        </div>
+
+        <fieldset class="photo-fieldset">
+          <legend>Hamari Yaadein — Photos Upload Karein 📸</legend>
+          <p class="field-hint">
+            Uploaded photos website file ke andar save ho jaati hain, taaki aapka dost jab downloaded file khole toh saari photos saaf dikhen.
+          </p>
+          <div id="customizer-photo-slots" class="photo-slots-grid"></div>
+        </fieldset>
+
+        <div class="customizer-actions">
+          <button type="button" id="preview-btn" class="pill-btn pill-btn--accent">
+            👀 Preview Dekhein
+          </button>
+          <button type="button" id="download-btn" class="pill-btn pill-btn--primary">
+            ⬇️ Apni website download karein
+          </button>
+          <button type="button" id="close-customizer-btn" class="pill-btn">
+            ✕ Band karein
+          </button>
+        </div>
+
+        <p id="customizer-feedback" class="customizer-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Cute Pastel Bunting Decoration -->
+    <svg class="bunting" viewBox="0 0 560 72" fill="none" aria-hidden="true">
+      <path d="M10 14 Q280 42 550 14" stroke="#d8a3c4" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="45,17 85,20 62,56" fill="#ffb8d6"/>
+      <polygon points="105,21 145,23 123,60" fill="#d7c2ff"/>
+      <polygon points="165,24 205,25 184,62" fill="#ffe1bf"/>
+      <polygon points="225,26 265,26 245,63" fill="#ffb8d6"/>
+      <polygon points="295,26 335,26 315,63" fill="#d7c2ff"/>
+      <polygon points="355,25 395,24 376,62" fill="#ffe1bf"/>
+      <polygon points="415,23 455,21 437,60" fill="#ffb8d6"/>
+      <polygon points="475,20 515,17 498,56" fill="#d7c2ff"/>
+    </svg>
+
+    <!-- OPENING SCREEN -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <span class="hero-badge">🎀 Ek Khaas Birthday Surprise</span>
+      <h1 id="hero-heading">
+        Surprise, <span class="hero-name" data-friend-name>[Friend ka naam]</span>! 🎂
+      </h1>
+      <p class="hero-subtitle">
+        Aaj ka din sirf aur sirf tumhare naam hai—ek chhota sa surprise tumhari muskaan ke liye! ✨
+      </p>
+      <button type="button" id="reveal-btn" class="open-btn" aria-expanded="false" aria-controls="surprise-content">
+        🎁 Surprise kholo
+      </button>
+    </section>
+
+    <!-- Screen-reader live announcement -->
+    <p id="status-announcer" class="visually-hidden" aria-live="polite"></p>
+
+    <!-- REVEALED SURPRISE SECTIONS -->
+    <div id="surprise-content" class="surprise-content" hidden>
+      <!-- 1. Birthday Message -->
+      <section class="section-card reveal-block" id="message-section" tabindex="-1" aria-labelledby="message-heading">
+        <div class="section-heading">
+          <h2 id="message-heading">Dil Se Birthday Wish 💌</h2>
+          <span class="section-tag">Special Note</span>
+        </div>
+        <div class="letter-box">
+          <p class="letter-text" id="birthday-message">
+            “Happy Birthday, [Friend ka naam]! 🥳 Tu meri life ka bahut special dost hai. Tere saath ki hasi, masti aur memories mere liye priceless hain. Hamesha aise hi khush reh, apne sapne poore kar, aur yaad rakh—main hamesha tere saath hoon. Aaj ka din full enjoy kar! 💖”
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Hamari yaadein (Photo Gallery) -->
+      <section class="section-card reveal-block" aria-labelledby="gallery-heading">
+        <div class="section-heading">
+          <h2 id="gallery-heading">Hamari yaadein 📸</h2>
+          <span class="section-tag">Photo Gallery</span>
+        </div>
+        <p id="gallery-intro" class="gallery-intro">
+          Apni favorite photos upar <strong>“Apna surprise customize karein”</strong> se ya neeche kisi bhi card par click karke add karein!
+        </p>
+        <p id="gallery-feedback" class="gallery-feedback" role="status" aria-live="polite"></p>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <!-- 3. Dosti ke reasons -->
+      <section class="section-card reveal-block" aria-labelledby="reasons-heading">
+        <div class="section-heading">
+          <h2 id="reasons-heading">Dosti ke reasons 🫶</h2>
+          <span class="section-tag">Funny &amp; Sweet</span>
+        </div>
+        <ul id="reasons-list" class="reasons-list"></ul>
+      </section>
+
+      <!-- 4. Finale -->
+      <section class="finale-card reveal-block" aria-label="Closing message">
+        <h2 class="finale-title">Best friends forever! 💫</h2>
+        <p class="finale-sub">
+          Hamesha aise hi chamakte rehna, <span data-friend-name>[Friend ka naam]</span>! 🎉
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Made by Kajal 💖
+  </footer>
+
+  <!-- Lightbox Dialog for Viewing Photos -->
+  <dialog id="photo-dialog" class="photo-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 id="dialog-title">Yaadgar Lamha ✨</h2>
+      <button type="button" id="dialog-close" class="pill-btn">✕ Band karein</button>
+    </div>
+    <img id="dialog-img" class="dialog-img" src="" alt="">
+  </dialog>
+</body>
+</html>
